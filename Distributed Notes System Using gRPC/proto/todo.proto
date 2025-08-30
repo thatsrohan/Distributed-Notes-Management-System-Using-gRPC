@@ -1,0 +1,27 @@
+syntax="proto3";
+package todo;
+option go_package="grpc-todo/todo;todo";
+
+message Task{
+    int32 id=1;
+    string title=2;
+    bool completed =3;
+}
+message AddTaskRequest{
+    string title=1;
+}
+message AddTaskResponse{
+    Task task=1;
+}
+message ListTasksRequest{}
+
+message ListTasksResponse{
+    repeated Task tasks=1;
+}
+
+service ToDoService{
+    rpc AddTask(AddTaskRequest) returns (AddTaskResponse);
+
+    rpc ListTasks(ListTasksRequest) returns (ListTasksResponse);
+}
+
